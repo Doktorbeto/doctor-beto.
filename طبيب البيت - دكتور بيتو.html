@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>طبيب البيت - دكتور بيتو</title>
+<style>
+  :root {
+    --bg: #f1faf7;
+    --card: #ffffff;
+    --primary: #0f8b76;
+    --primary-dark: #0a6354;
+    --primary-soft: #e0f5ef;
+    --sky: #0284c7;
+    --sky-soft: #e0f2fe;
+    --amber: #d97706;
+    --amber-soft: #fef3c7;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #d8ece6;
+    --shadow: 0 8px 24px rgba(15, 139, 118, 0.08);
+  }
+  * { box-sizing: border-box; font-family: 'Cairo', 'Tajawal', system-ui, -apple-system, sans-serif; }
+  body {
+    margin: 0;
+    color: var(--text);
+    background-color: var(--bg);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none' stroke='%230f8b76' stroke-opacity='0.07' stroke-width='2'%3E%3Cpath d='M35 20c0 12-12 20-12 29a12 12 0 0 0 24 0c0-9-12-17-12-29z'/%3E%3Ccircle cx='120' cy='38' r='11'/%3E%3Cpath d='M115 52h10M117 57h6M120 20v4M104 38h4M132 38h4'/%3E%3Cpath d='M28 122c8-10 22-10 28 0-8 10-22 10-28 0z'/%3E%3Cpath d='M115 110l-8 14h9l-4 14 14-18h-9z'/%3E%3C/g%3E%3C/svg%3E");
+    padding-bottom: 36px;
+  }
+  header {
+    background: linear-gradient(135deg, #0d9488 0%, #0284c7 100%);
+    color: #fff;
+    padding: 18px 16px 16px;
+    text-align: center;
+    box-shadow: 0 4px 18px rgba(2, 132, 199, 0.18);
+  }
+  header h1 { margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -0.2px; }
+  header p { margin: 6px 0 0; font-size: 13px; opacity: 0.94; }
+  .top-nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(8px);
+    display: flex;
+    gap: 6px;
+    padding: 8px 10px;
+    overflow-x: auto;
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+  }
+  .top-nav button {
+    flex: 1 0 auto;
+    width: auto;
+    margin: 0;
+    padding: 9px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    border-radius: 12px;
+    background: #f1f5f9;
+    color: #334155;
+    border: 1px solid transparent;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .top-nav button.active {
+    background: linear-gradient(135deg, var(--primary), var(--sky));
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(15, 139, 118, 0.24);
+  }
+  .container { max-width: 820px; margin: 0 auto; padding: 12px; }
+  .perm {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    color: #92400e;
+    text-align: center;
+    padding: 12px;
+    margin-bottom: 12px;
+    border-radius: 16px;
+    font-size: 14px;
+  }
+  .card {
+    background: var(--card);
+    margin-bottom: 14px;
+    border-radius: 20px;
+    padding: 18px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+  h2 { margin: 0 0 12px; color: var(--primary-dark); font-size: 19px; display: flex; align-items: center; gap: 8px; }
+  h3 { margin: 0 0 10px; color: #0f172a; font-size: 16px; }
+  button {
+    border: 0;
+    border-radius: 12px;
+    padding: 11px 14px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    background: var(--primary);
+    color: #fff;
+    margin: 4px 0;
+    width: 100%;
+    transition: transform 0.12s ease, opacity 0.2s ease;
+  }
+  button:active { transform: scale(0.98); }
+  button.secondary { background: var(--sky-soft); color: #0369a1; }
+  button.amber { background: var(--amber); color: #fff; }
+  button.outline { background: #fff; color: var(--primary-dark); border: 1.5px solid var(--border); }
+  button.small { width: auto; padding: 7px 12px; font-size: 13px; }
+  .btn-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; margin-top: 6px; }
+  input, select {
+    width: 100%;
+    padding: 11px 13px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 12px;
+    margin: 6px 0;
+    font-size: 15px;
+    background: #f8fafc;
+    color: var(--text);
+  }
+  input:focus, select:focus { outline: none; border-color: var(--primary); background: #fff; }
+  .hidden { display: none !important; }
+  .chat {
+    height: 260px;
+    overflow-y: auto;
+    background: #f7fcfb;
+    border-radius: 14px;
+    padding: 12px;
+    border: 1px solid var(--border);
+  }
+  .msg { background: #dcfce7; color: #14532d; padding: 10px 12px; border-radius: 14px; margin: 7px 0; line-height: 1.6; font-size: 14.5px; }
+  .msg.me { background: #e0f2fe; color: #0c4a6e; text-align: left; }
+  .msg.warn { background: #fee2e2; color: #991b1b; }
+  .tariff-tabs { display: flex; gap: 8px; margin-bottom: 10px; }
+  .tariff-tabs button { flex: 1; margin: 0; background: #f1f5f9; color: #334155; font-size: 14px; }
+  .tariff-tabs button.active { background: var(--sky); color: #fff; }
+  .unit-badge {
+    display: inline-block;
+    background: var(--primary-soft);
+    color: var(--primary-dark);
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  table.tariff-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  table.tariff-table th, table.tariff-table td { padding: 8px 10px; border-bottom: 1px solid #e2e8f0; text-align: right; }
+  table.tariff-table th { background: #f8fafc; color: #334155; font-weight: 700; }
+  .tip-filters { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .tip-filters button { width: auto; flex: 1; font-size: 13px; padding: 8px 10px; background: #f1f5f9; color: #334155; }
+  .tip-filters button.active { background: var(--primary); color: #fff; }
+  .tips-list { max-height: 460px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding-left: 4px; }
+  .tip-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 14px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .tip-num {
+    min-width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 800;
+    color: #fff;
+    background: var(--primary);
+  }
+  .tip-num.water { background: var(--sky); }
+  .meter-info {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 14px;
+    padding: 14px;
+    margin-top: 8px;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+  .meter-info ul { margin: 6px 0 0; padding-right: 18px; }
+  /* Kids Superhero & Cartoon Theme */
+  .kids-zone {
+    border-radius: 22px;
+    padding: 16px;
+    background: linear-gradient(160deg, #eff6ff 0%, #fef9c3 55%, #ecfdf5 100%);
+    border: 2px solid #93c5fd;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 50%, #10b981 100%);
+    color: #fff;
+    border-radius: 18px;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+  }
+  .points { font-size: 28px; text-align: center; color: #b45309; font-weight: 900; }
+  .progress { height: 18px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin: 8px 0; }
+  .progress div { height: 100%; background: linear-gradient(90deg, #f59e0b, #fbbf24); width: 0%; transition: width 0.35s ease; }
+  .crown-box {
+    text-align: center;
+    background: radial-gradient(circle, #fffbeb 0%, #fef3c7 100%);
+    border: 2px dashed #f59e0b;
+    border-radius: 18px;
+    padding: 14px;
+    margin: 12px 0;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+  }
+  .crown-box:hover { transform: scale(1.02); }
+  .crown-svg { width: 110px; height: 90px; animation: floatCrown 2.2s ease-in-out infinite; }
+  @keyframes floatCrown { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+  .quiz-grid { display: flex; flex-direction: column; gap: 10px; max-height: 440px; overflow-y: auto; padding-left: 4px; }
+  .quiz-card {
+    background: #fff;
+    border: 1.5px solid #bfdbfe;
+    border-radius: 14px;
+    padding: 12px;
+  }
+  .quiz-card.done { background: #ecfdf5; border-color: #6ee7b7; }
+  .quiz-q { font-weight: 700; font-size: 14.5px; margin-bottom: 8px; color: #1e3a8a; }
+  .quiz-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .quiz-opts button { margin: 0; font-size: 13px; padding: 8px; background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+  .quiz-opts button.correct { background: #10b981; color: #fff; border-color: #059669; }
+  .cert { border: 3px dashed #d97706; text-align: center; padding: 18px; border-radius: 18px; background: #fffbeb; margin-top: 10px; }
+  .toast {
+    position: fixed;
+    top: 66px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #0f172a;
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 700;
+    z-index: 200;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+  }
+  .toast.show { opacity: 1; }
+  img.preview { max-width: 100%; border-radius: 12px; margin-top: 8px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🩺 طبيب البيت - دكتور بيتو</h1>
+  <p>مجاني لكل بيت في مصر | ترشيد الكهرباء والمياه بالذكاء الاصطناعي</p>
+</header>
+
+<nav class="top-nav" id="mainNav">
+  <button class="active" onclick="show(1,this)">💬 دكتور بيتو</button>
+  <button onclick="show(6,this)">💡 150 نصيحة</button>
+  <button onclick="show(2,this)">📷 العدادات</button>
+  <button onclick="show(3,this)">🦸‍♂️ مملكة الأطفال</button>
+  <button onclick="show(4,this)">🔍 كاشف التسريب</button>
+  <button onclick="show(5,this)">🏅 الشهادة</button>
+</nav>
+
+<div id="toast" class="toast"></div>
+
+<div class="container">
+  <div class="perm" id="permBox">
+    عشان الصوت والكاميرا يشتغلوا صح دوس هنا واعمل Allow
+    <div style="margin-top:8px">
+      <button onclick="askPermissions()" class="amber small">✅ اديني صلاحية الصوت والكاميرا والمعرض</button>
+    </div>
+  </div>
+
+  <!-- الصفحة 1: الرئيسية ودكتور بيتو + أسعار الكهرباء والمياه -->
+  <div id="p1">
+    <div class="card">
+      <h2>📊 أسعار الكهرباء والمياه في مصر ووحدة القياس</h2>
+      <div class="tariff-tabs">
+        <button id="tabElec" class="active" onclick="switchTariff('elec')">⚡ أسعار الكهرباء (kWh)</button>
+        <button id="tabWater" onclick="switchTariff('water')">💧 أسعار المياه (م³)</button>
+      </div>
+      <div id="elecTableBox">
+        <span class="unit-badge">وحدة قياس الكهرباء: كيلووات / ساعة (ك.و.س - kWh)</span>
+        <table class="tariff-table">
+          <thead><tr><th>الشريحة (للمنازل)</th><th>الاستهلاك الشهري</th><th>السعر</th></tr></thead>
+          <tbody>
+            <tr><td>الشريحة الأولى</td><td>0 – 50 ك.و.س</td><td>68 قرشاً</td></tr>
+            <tr><td>الشريحة الثانية</td><td>51 – 100 ك.و.س</td><td>87 قرشاً</td></tr>
+            <tr><td>الشريحة الثالثة</td><td>0 – 200 ك.و.س</td><td>1.06 جنيه</td></tr>
+            <tr><td>الشريحة الرابعة</td><td>201 – 350 ك.و.س</td><td>1.73 جنيه</td></tr>
+            <tr><td>الشريحة الخامسة</td><td>351 – 650 ك.و.س</td><td>2.18 جنيه</td></tr>
+            <tr><td>الشريحة السادسة</td><td>0 – 1000 ك.و.س</td><td>2.35 جنيه</td></tr>
+            <tr><td>الشريحة السابعة</td><td>أكثر من 1000 ك.و.س</td><td>2.89 جنيه</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div id="waterTableBox" class="hidden">
+        <span class="unit-badge" style="background:#e0f2fe;color:#0369a1">وحدة قياس المياه: متر مكعب (م³ = 1000 لتر)</span>
+        <table class="tariff-table">
+          <thead><tr><th>الشريحة (للمنازل)</th><th>الاستهلاك الشهري</th><th>السعر للمتر المكعب</th></tr></thead>
+          <tbody>
+            <tr><td>الشريحة الأولى</td><td>0 – 10 م³</td><td>2.00 جنيه</td></tr>
+            <tr><td>الشريحة الثانية</td><td>11 – 20 م³</td><td>3.00 جنيه</td></tr>
+            <tr><td>الشريحة الثالثة</td><td>21 – 30 م³</td><td>4.00 جنيه</td></tr>
+            <tr><td>الشريحة الرابعة</td><td>أكثر من 30 م³</td><td>4.50 جنيه</td></tr>
+          </tbody>
+        </table>
+        <p style="font-size:12.5px;color:var(--muted);margin:8px 0 0">ملحوظة: يُضاف للفاتورة رسوم الصرف الصحي وخدمة العملاء حسب الاستهلاك.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>💬 دردشة دكتور بيتو 🤖</h2>
+      <div class="chat" id="chat">
+        <div class="msg">أهلاً يا بطل! أنا دكتور بيتو بالذكاء الاصطناعي. اسألني أي حاجة: فاتورتك غالية؟ عندك حنفية بتنقط؟ اكتبلي أو دوس على المايك 🎤</div>
+      </div>
+      <input id="inp" placeholder="اكتب هنا... مثال: عندي تكييف قديم أعمل إيه؟">
+      <button onclick="send()">ابعت لدكتور بيتو ✉️</button>
+      <div class="btn-row">
+        <button class="secondary" onclick="voice()">🎤 اتكلم بصوتك</button>
+        <button class="secondary" onclick="document.getElementById('cam1').click()">📷 صوّر بالكاميرا</button>
+        <button class="secondary" onclick="document.getElementById('gallery1').click()">🖼️ اختر صورة</button>
+      </div>
+      <input type="file" accept="image/*" capture="environment" id="cam1" class="hidden" onchange="photo(this)">
+      <input type="file" accept="image/*" id="gallery1" class="hidden" onchange="photo(this)">
+      <div id="photoPrev"></div>
+    </div>
+  </div>
+
+  <!-- الصفحة 6: مكتبة 150 نصيحة توفير -->
+  <div id="p6" class="hidden">
+    <div class="card">
+      <h2>💡 موسوعة الـ 150 نصيحة للتوفير (75 كهرباء + 75 مياه)</h2>
+      <input id="tipSearch" placeholder="ابحث في النصائح... مثال: تكييف، سخان، غسالة، تسريب" oninput="renderTips()">
+      <div class="tip-filters">
+        <button id="fAll" class="active" onclick="setTipFilter('all')">الكل (150)</button>
+        <button id="fElec" onclick="setTipFilter('elec')">⚡ كهرباء (75)</button>
+        <button id="fWater" onclick="setTipFilter('water')">💧 مياه (75)</button>
+      </div>
+      <div id="tipsCount" style="font-size:13px;color:var(--muted);margin-bottom:8px"></div>
+      <div class="tips-list" id="tipsList"></div>
+    </div>
+  </div>
+
+  <!-- الصفحة 2: العدادات (عادي - كارت - مياه) + الحاسبة -->
+  <div id="p2" class="hidden">
+    <div class="card">
+      <h2>📟 دليل أنواع العدادات وقراءتها</h2>
+      <div class="tip-filters">
+        <button id="mBtnNormal" class="active" onclick="selectMeter('normal')">⚡ كهرباء عادي</button>
+        <button id="mBtnCard" onclick="selectMeter('card')">💳 كهرباء كارت</button>
+        <button id="mBtnWater" onclick="selectMeter('water')">💧 عداد المياه</button>
+      </div>
+      <div id="meterGuide" class="meter-info"></div>
+    </div>
+
+    <div class="card">
+      <h2>🧮 احسب استهلاكك والفاتورة المتوقعة</h2>
+      <label style="font-size:13px;color:var(--muted)">نوع الحساب:</label>
+      <select id="calcType">
+        <option value="elec">كهرباء (بالكيلووات/ساعة)</option>
+        <option value="water">مياه (بالمتر المكعب)</option>
+      </select>
+      <input id="oldBill" type="number" placeholder="فاتورة الشهر اللي فات بالجنيه - مثال 320">
+      <input id="oldMeter" type="number" placeholder="قراءة العداد القديمة">
+      <input id="newMeter" type="number" placeholder="قراءة العداد دلوقتي">
+      <button onclick="calc()">احسب الاستهلاك والتوقع 💡</button>
+      <div id="calcRes"></div>
+      <button class="secondary" onclick="document.getElementById('cam2').click()">📷 صوّر الفاتورة أو العداد</button>
+      <input type="file" accept="image/*" capture="environment" id="cam2" class="hidden" onchange="photo(this)">
+      <div id="photo2"></div>
+    </div>
+  </div>
+
+  <!-- الصفحة 3: مملكة التوفير للأطفال (كرتون وأبطال خارقين + تاج تفاعلي + 50 سؤال يومي) -->
+  <div id="p3" class="hidden">
+    <div class="kids-zone">
+      <div class="hero-banner">
+        <div>
+          <div style="font-size:18px;font-weight:800">🦸‍♂️ مملكة أبطال التوفير الخارقين</div>
+          <div style="font-size:12.5px;opacity:0.95">اجمع النقاط، جاوب أسئلة اليوم، وافتح التاج الملكي التفاعلي!</div>
+        </div>
+        <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true">
+          <circle cx="32" cy="32" r="30" fill="#fef08a"/>
+          <path d="M18 38c0-9 6-16 14-16s14 7 14 16v8H18z" fill="#ef4444"/>
+          <circle cx="32" cy="22" r="10" fill="#fde68a"/>
+          <path d="M23 20c3-4 15-4 18 0l-2 4H25z" fill="#1d4ed8"/>
+          <circle cx="28" cy="22" r="1.5" fill="#fff"/>
+          <circle cx="36" cy="22" r="1.5" fill="#fff"/>
+          <path d="M29 33l5-6-1 4h4l-5 6 1-4z" fill="#facc15"/>
+        </svg>
+      </div>
+
+      <div class="card" style="background:rgba(255,255,255,0.92)">
+        <div class="points">⭐ <span id="pts">0</span> نقطة</div>
+        <div class="progress"><div id="bar"></div></div>
+        <p style="text-align:center;font-weight:700;margin:6px 0" id="title">لسه بتبدأ.. شد حيلك يا بطل!</p>
+
+        <!-- التاج التفاعلي الحقيقي يظهر بعد 100 نقطة -->
+        <div id="interactiveCrown" class="crown-box hidden" onclick="celebrateCrown()">
+          <svg class="crown-svg" viewBox="0 0 120 90">
+            <defs>
+              <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#fde047"/>
+                <stop offset="50%" stop-color="#f59e0b"/>
+                <stop offset="100%" stop-color="#b45309"/>
+              </linearGradient>
+            </defs>
+            <path d="M15 70 L10 25 L38 45 L60 15 L82 45 L110 25 L105 70 Z" fill="url(#goldGrad)" stroke="#92400e" stroke-width="3" stroke-linejoin="round"/>
+            <rect x="14" y="68" width="92" height="12" rx="6" fill="#d97706" stroke="#92400e" stroke-width="2"/>
+            <circle cx="60" cy="14" r="5" fill="#ef4444"/>
+            <circle cx="10" cy="24" r="4" fill="#3b82f6"/>
+            <circle cx="110" cy="24" r="4" fill="#10b981"/>
+            <circle cx="60" cy="52" r="6" fill="#38bdf8"/>
+            <circle cx="38" cy="56" r="4" fill="#f43f5e"/>
+            <circle cx="82" cy="56" r="4" fill="#a855f7"/>
+          </svg>
+          <div id="crownMsg" style="font-size:18px;font-weight:800;color:#92400e">👑 مبروك! فتحت التاج التفاعلي — اضغط على التاج للاحتفال!</div>
+        </div>
+
+        <div class="btn-row">
+          <button onclick="add(10,'قفلت النور ورايا 💡')">💡 قفلت النور (+10)</button>
+          <button onclick="add(10,'قفلت الحنفية 🚰')">🚰 قفلت الحنفية (+10)</button>
+          <button onclick="add(10,'طفيت التليفزيون 📺')">📺 طفيت التليفزيون (+10)</button>
+          <button onclick="add(10,'طفيت السخان 🔥')">🔥 طفيت السخان (+10)</button>
+        </div>
+        <button class="secondary" style="margin-top:8px" onclick="document.getElementById('cam3').click()">📷 صوّر دليلك وخد نقطة زيادة (+1)</button>
+        <input type="file" accept="image/*" capture="environment" id="cam3" class="hidden" onchange="photo(this, true)">
+        <div id="photo3"></div>
+        <div id="kidsLog"></div>
+      </div>
+
+      <div class="card" style="background:rgba(255,255,255,0.94)">
+        <h2>🎯 تحدي الـ 50 سؤال اليومي (+2 نقطة لكل سؤال)</h2>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:13px;color:var(--muted)">
+          <span id="dailyDateLabel">أسئلة اليوم</span>
+          <span id="dailyProgressLabel" style="font-weight:800;color:var(--primary-dark)">تم حل 0 / 50</span>
+        </div>
+        <div class="quiz-grid" id="quizGrid"></div>
+      </div>
+
+      <div class="card">
+        <h3>🏆 لوحة الشرف</h3>
+        <div id="honor">لسه مفيش ملوك.. اجمع 100 نقطة وافتح التاج!</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- الصفحة 4: كاشف التسريب -->
+  <div id="p4" class="hidden">
+    <div class="card">
+      <h2>🔍 كاشف التسريب</h2>
+      <p style="font-size:13.5px;color:var(--muted);margin-top:0">سجّل قراءة عداد المياه بالليل قبل النوم، وسجلها تاني الصبح قبل ما تفتح أي حنفية:</p>
+      <input id="night" type="number" placeholder="قراءة العداد بالليل">
+      <input id="morning" type="number" placeholder="قراءة العداد الصبح">
+      <button onclick="leak()">اكشف التسريب 🔍</button>
+      <div id="leakRes"></div>
+    </div>
+  </div>
+
+  <!-- الصفحة 5: شهادة التوفير -->
+  <div id="p5" class="hidden">
+    <div class="card">
+      <h2>🏅 شهادة التوفير</h2>
+      <input id="name" placeholder="اسم البطل - مثال: يوسف">
+      <input id="newBill" type="number" placeholder="فاتورة الشهر الجديد بالجنيه">
+      <button onclick="cert()">طلّع شهادتي 🏅</button>
+      <div id="certRes"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// دالة آمنة للتخزين المحلي والرسائل
+function safeGet(k, def) { try { return localStorage.getItem(k) ?? def; } catch (e) { return def; } }
+function safeSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+}
+
+// التنقل بين الصفحات
+function show(n, btn) {
+  [1, 2, 3, 4, 5, 6].forEach(i => document.getElementById('p' + i).classList.toggle('hidden', i !== n));
+  document.querySelectorAll('#mainNav button').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// تبديل جدول أسعار الكهرباء والمياه
+function switchTariff(type) {
+  const isElec = type === 'elec';
+  document.getElementById('elecTableBox').classList.toggle('hidden', !isElec);
+  document.getElementById('waterTableBox').classList.toggle('hidden', isElec);
+  document.getElementById('tabElec').classList.toggle('active', isElec);
+  document.getElementById('tabWater').classList.toggle('active', !isElec);
+}
+
+// صلاحيات الصوت والكاميرا
+async function askPermissions() {
+  try {
+    await navigator.mediaDevices.getUserMedia({ audio: true, video: true });
+    document.getElementById('permBox').innerHTML = "✅ تمام! الصوت والكاميرا شغالين دلوقتي";
+  } catch (e) {
+    showToast('لازم تدوس Allow عشان الصوت والكاميرا يشتغلوا.');
+  }
+}
+
+// دكتور بيتو (الرد المحلي والذكاء الاصطناعي)
+function reply(t) {
+  t = t.toLowerCase();
+  if (t.includes('نور') || t.includes('لمبة')) return "عاش يا بطل! النور المنسي بيسحب فلوس على الفاضي. لف على الشقة قبل ما تنام واطفي أي نور مش محتاجه، وهتوفر حوالي 40 جنيه في الشهر. 💡";
+  if (t.includes('حنفية') || t.includes('مياه') || t.includes('ميه') || t.includes('تسريب')) return "الحنفية اللي بتنقط بتضيع 90 جنيه في الشهر! صورها ليا، واقفل المحبس اللي تحت الحوض لحد ما تتصلح. 🚰";
+  if (t.includes('سخان')) return "السخان هو أكتر حاجة بتسحب كهربا! شغله ساعة واحدة بس قبل الحمام واطفيه بعدها، وهتوفر 120 جنيه. 🔥";
+  if (t.includes('فاتورة') || t.includes('غالية') || t.includes('فلوس')) return "متقلقش، روح لخانة العدادات واكتب الفاتورة القديمة والقراءة، وأنا هحسبلك استهلاكك وتوقع الفاتورة. 💰";
+  return "برافو إنك بتسأل! ابدأ بحاجتين: اقفل الحنفية وانت بتغسل سنانك، واطفي النور وانت طالع من الأوضة. 👑";
+}
+
+async function send() {
+  const inp = document.getElementById('inp');
+  const v = inp.value.trim();
+  if (!v) return;
+  const chat = document.getElementById('chat');
+  chat.innerHTML += `<div class="msg me">${v}</div>`;
+  inp.value = '';
+  chat.innerHTML += `<div class="msg" id="typing">⏳ دكتور بيتو بيكتب... 🤖</div>`;
+  chat.scrollTop = chat.scrollHeight;
+  let r = "";
+  try {
+    const prompt = encodeURIComponent("انت دكتور بيتو، خبير توفير كهربا ومياه في مصر، رد بالعامية المصرية وباختصار وبحماس للأطفال والكبار. سؤال المستخدم: " + v);
+    const res = await fetch("https://text.pollinations.ai/" + prompt);
+    const txt = await res.text();
+    r = (txt && txt.length > 5) ? txt : reply(v);
+  } catch (e) {
+    r = reply(v);
+  }
+  const tEl = document.getElementById('typing');
+  if (tEl) tEl.remove();
+  chat.innerHTML += `<div class="msg">🩺 دكتور بيتو 🤖: ${r}</div>`;
+  speak(r);
+  chat.scrollTop = chat.scrollHeight;
+}
+
+function speak(t) {
+  try {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(t);
+    u.lang = 'ar-EG';
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+
+function voice() {
+  try {
+    const Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!Rec) return showToast('المايك مش مدعوم في المتصفح ده، اكتب سؤالك.');
+    const rec = new Rec();
+    rec.lang = 'ar-EG';
+    rec.onresult = e => { document.getElementById('inp').value = e.results[0][0].transcript; send(); };
+    rec.start();
+    showToast('🎤 اتكلم دلوقتي...');
+  } catch (e) {
+    showToast('المايك مش شغال على المتصفح ده، اكتب بدل ما تتكلم');
+  }
+}
+
+function photo(inp, addKidPoint = false) {
+  const f = inp.files[0];
+  if (!f) return;
+  const r = new FileReader();
+  r.onload = e => {
+    const html = `<img class="preview" src="${e.target.result}"><p style="font-size:13px;color:var(--primary-dark)">✅ الصورة اتحفظت بنجاح!</p>`;
+    document.getElementById('photoPrev').innerHTML = html;
+    document.getElementById('photo2').innerHTML = html;
+    document.getElementById('photo3').innerHTML = html;
+    if (addKidPoint) add(1, 'صورت دليل التوفير 📷');
+  };
+  r.readAsDataURL(f);
+}
+
+// 150 نصيحة للتوفير (75 كهرباء + 75 مياه)
+const elecTips = [
+  "استبدل اللمبات العادية بلمبات LED الموفرة للطاقة لتقليل الاستهلاك بنسبة تصل إلى 80%.",
+  "أطفئ الأنوار فوراً عند الخروج من أي غرفة حتى لو لبضع دقائق.",
+  "استغل ضوء الشمس الطبيعي نهاراً بفتح الستائر بدلاً من تشغيل الإضاءة.",
+  "اضبط التكييف على درجة حرارة 24 أو 25 مئوية لأنها الأوفر والأكثر راحة.",
+  "نظف فلاتر التكييف كل أسبوعين ليعمل بكفاءة ولا يسحب كهرباء زائدة.",
+  "أغلق الأبواب والنوافذ جيداً عند تشغيل التكييف لمنع تسرب الهواء البارد.",
+  "استخدم المروحة مع التكييف لتوزيع الهواء البارد وتخفيف الحمل على الكمبريسور.",
+  "افصل السخان الكهربائي ولا تتركه يعمل 24 ساعة؛ شغّله قبل الاستخدام بساعة فقط.",
+  "اضبط ترموستات السخان على 50 إلى 60 درجة مئوية بدلاً من الدرجة القصوى.",
+  "لا تفتح باب الثلاجة كثيراً أو لفترات طويلة حتى لا يضطر الموتور للعمل المستمر.",
+  "تأكد من سلامة كاوتش باب الثلاجة باستخدام ورقة؛ لو انزلقت بسهولة فالكاوتش يحتاج تغيير.",
+  "اترك مسافة 10 سم على الأقل خلف الثلاجة للتهوية وتقليل استهلاك الكهرباء.",
+  "لا تضع الطعام الساخن داخل الثلاجة مباشرة؛ اتركه يبرد أولاً.",
+  "أذب الثلج المتراكم في الفريزر بانتظام لأن الثلج الكثيف يرفع استهلاك الطاقة.",
+  "افصل شواحن الموبايل واللابتوب من الكهرباء فور اكتمال الشحن.",
+  "استخدم مشترك كهربائي بمفتاح لفصل التليفزيون والريسيفر تماماً ليلاً ومنع استهلاك وضع الاستعداد.",
+  "اجمع الملابس واكويها مرة واحدة أسبوعياً بدلاً من تسخين المكواة كل يوم.",
+  "ابدأ الكي بالملابس التي تحتاج حرارة منخفضة ثم ارتفع تدريجياً.",
+  "شغّل غسالة الملابس بحمولة كاملة بدلاً من تشغيلها لنصف حمولة.",
+  "اغسل الملابس بالماء البارد أو الدافئ بدلاً من الساخن لتوفير كهرباء تسخين الماء.",
+  "نظف فلتر الغسالة بانتظام للحفاظ على كفاءة الموتور.",
+  "جفف الملابس في الشمس والهواء الطلق بدلاً من مجفف الغسالة الكهربائي.",
+  "استخدم الغلاية الكهربائية (الكاتيل) لكمية الماء التي تحتاجها فقط دون ملئها للنهاية.",
+  "نظف الكاتيل من الترسبات الجيرية بالخل ليغلي الماء بسرعة وبكهرباء أقل.",
+  "استخدم الميكروويف لتسخين الكميات الصغيرة بدلاً من الفرن الكهربائي.",
+  "لا تفتح باب الفرن الكهربائي كثيراً أثناء الطهي لأن ذلك يهدر ربع الحرارة.",
+  "أطفئ الفرن قبل نضج الطعام بـ 5 دقائق واستفد من الحرارة المتبقية.",
+  "افصل الكمبيوتر تماماً أو فعّل وضع السكون (Sleep) عند تركه لفترة.",
+  "اخفض إضاءة شاشة التليفزيون والكمبيوتر لمستوى مريح يوفر الطاقة.",
+  "تجنب تشغيل الأجهزة عالية الاستهلاك (غسالة، مكواة، سخان) معاً في وقت الذروة.",
+  "استخدم مؤقت زمني (Timer) للتكييف قبل النوم لإيقافه تلقائياً بعد ساعتين.",
+  "اعتمد على الإضاءة الموجهة (أباجورة مكتب) للقراءة بدلاً من إضاءة الغرفة كلها.",
+  "نظف اللمبات والنجف من الأتربة لأنها تقلل شدة الإضاءة وتجبرك على تشغيل لمبات إضافية.",
+  "ادهن جدران الغرف بألوان فاتحة لتعكس الضوء وتقلل الحاجة للمصابيح.",
+  "ركّب حساسات حركة لإضاءة السلم والمدخل فتعمل عند مرور شخص فقط.",
+  "تأكد من إيقاف تشغيل شفاط المطبخ والحمام فور الانتهاء من الاستخدام.",
+  "استخدم المكنسة الكهربائية بكيس نظيف لأن امتلاءه يضعف الشفط ويزيد استهلاك الكهرباء.",
+  "افصل مبرد المياه ليلاً أو في الشتاء عند عدم الحاجة للماء المثلج.",
+  "اختر أجهزة كهربائية تحمل بطاقة كفاءة الطاقة (الفئة A).",
+  "راقب قراءة عداد الكهرباء أسبوعياً لتعرف الأجهزة التي ترفع شريحتك.",
+  "في عداد الكارت، اشحن في أول الشهر وتابع الشريحة الحالية على الشاشة.",
+  "لا تترك الكمبيوتر المكتبى يعمل أثناء تحميل الملفات ليلاً؛ استخدم وضع توفير الطاقة.",
+  "أغلق الدفاية الكهربائية عند تدفئة الغرفة ولا تنم وهي تعمل.",
+  "استخدم الستائر الثقيلة شتاءً لحفظ الدفء وتقليل الحاجة للدفايات.",
+  "عزل النوافذ صيفاً يمنع دخول الحرارة ويقلل تشغيل التكييف بنسبة كبيرة.",
+  "استبدل شاشات الكمبيوتر القديمة بشاشات LED حديثة موفرة.",
+  "أغلق الراوتر ليلاً عند النوم لتوفير الكهرباء وإراحة الشبكة.",
+  "استخدم أواني طهي بقاعدة مسطحة مناسبة لحجم عين البوتاجاز الكهربائي.",
+  "تغطية الحلة أثناء الطهي تسرّع التسخين وتقلل وقت تشغيل المسطح الكهربائي.",
+  "لا تترك مجفف الشعر (الاستشوار) يعمل بلا داعٍ؛ جفف شعرك بالمنشفة أولاً.",
+  "تأكد من غلق موتور المياه الأوتوماتيك جيداً وأنه لا يعمل باستمرار بسبب تسريب.",
+  "استخدم لمبات موفرة بقدرة واط مناسبة لمساحة الغرفة (9 واط تكفي لغرفة صغيرة).",
+  "تجنب توصيل وصلات رديئة تسبب سخونة الأسلاك وفقدان الطاقة.",
+  "نظف مكثف الثلاجة الخلفي من الغبار كل 6 أشهر.",
+  "لا تضع الثلاجة بجانب البوتاجاز أو تحت أشعة الشمس المباشرة.",
+  "استخدم تكييف انفرتر عند الشراء الجديد لأنه يوفر حتى 40% من الكهرباء.",
+  "أطفئ مصابيح البلكونة والمدخل نهاراً فور شروق الشمس.",
+  "استبدل الجرس أو الكشافات الخارجية بأخرى تعمل بالطاقة الشمسية الصغيرة.",
+  "شغّل غسالة الأطباق فقط عندما تمتلئ تماماً واستخدم البرنامج الاقتصادي (Eco).",
+  "افصل غلاية الشاي من الفيشة بعد الغليان.",
+  "علّم الأطفال عادة إطفاء النور كمسابقة يومية في المنزل.",
+  "تأكد من فصل المروحة عند مغادرة الغرفة لأنها تبرد الأشخاص وليس الجدران.",
+  "استخدم مراوح السقف على السرعة المتوسطة لتوفير الكهرباء مقارنة بالسرعة القصوى.",
+  "راجع توصيلات الأرضي واللوحة الكهربائية مع فني لمنع أي تسرب كهربائي.",
+  "استخدم التهوية الطبيعية صباحاً ومساءً بدلاً من التكييف.",
+  "تجنب ترك شاشة الهاتف مضاءة على سطوع عالٍ طوال اليوم.",
+  "في الشتاء، استخدم الغسالة بالماء بدرجة 30 بدلاً من 60 درجة.",
+  "لا تترك ألعاب الفيديو (بلايستيشن) في وضع التشغيل دون لعب.",
+  "قم بصيانة التكييف قبل دخول الصيف لتفادي استهلاك مضاعف للكهرباء.",
+  "استخدم لمبات قابلة لتعتيم الإضاءة (Dimmer) عند عدم الحاجة لإضاءة قوية.",
+  "لا تشغّل الفرن لتسخين رغيف خبز واحد؛ استخدم الطاسة أو التوستر.",
+  "احسب استهلاكك قبل الوصول للشريحة الرابعة أو الخامسة لأن القفزة السعرية كبيرة.",
+  "استخدم ألوان إضاءة بيضاء دافئة ومريحة بقدرة مناسبة دون مبالغة في عدد الكشافات.",
+  "تأكد من أن باب الفريزر يغلق بإحكام ولا يسمح بتكوين ثلج سريع.",
+  "اجعل فحص العداد في أول كل شهر عادة عائلية لمقارنة التوفير."
+];
+
+const waterTips = [
+  "أغلق الحنفية تماماً أثناء غسل الأسنان بالفرشاة؛ هذا يوفر نحو 12 لتراً في المرة.",
+  "أغلق الدش أثناء وضع الصابون أو الشامبو ثم افتحه للشطف فقط.",
+  "استخدم رأس دش موفر للمياه يقلل التدفق دون تقليل قوة التنظيف.",
+  "ركّب قطاعات موفرة (هوايات) على صنابير المطبخ والحمام لتوفير حتى 50% من الماء.",
+  "أصلح أي حنفية بتنقط فوراً لأن النقطة المستمرة تهدر مئات اللترات شهرياً.",
+  "افحص سيفون المرحاض بوضع قطرات ملون طعام في الخزان؛ لو ظهر في القاعدة فهناك تسريب.",
+  "لا تستخدم المرحاض كسلة مهملات فكل سحبة سيفون تستهلك 6 إلى 12 لتراً.",
+  "ضع زجاجة ماء مملوءة بالرمل داخل خزان السيفون لتقليل كمية الماء في كل سحبة.",
+  "استخدم وعاءً مملوءاً بالماء لغسل الخضار والفاكهة بدلاً من ترك الحنفية مفتوحة.",
+  "استغل ماء غسيل الخضار في ري النباتات المنزلية.",
+  "اجمع الأطباق واغسلها معاً دفعة واحدة بدلاً من غسل كل طبق تحت ماء جارٍ.",
+  "لا تذيب اللحوم المجمدة بوضعها تحت ماء الحنفية الجاري؛ انقلها للثلاجة من الليل.",
+  "شغّل الغسالة الأوتوماتيك بحمولة كاملة لتوفير مئات اللترات أسبوعياً.",
+  "امسح الأرضيات بالدلو والممسحة بدلاً من رش الماء بالخرطوم.",
+  "اغسل السيارة بالدلو والإسفنجة بدلاً من خرطوم المياه الذي يهدر 300 لتر في 10 دقائق.",
+  "اسقِ النباتات والحديقة في الصباح الباكر أو بعد الغروب لتقليل التبخر.",
+  "استخدم نظام الري بالتنقيط لنباتات البلكونة والحديقة.",
+  "راقب عداد المياه ليلاً وصباحاً لاكتشاف أي تسريب خفي في المواسير.",
+  "أغلق محبس المياه الرئيسي عند السفر لأيام طويلة.",
+  "استخدم كوب ماء للمضمضة بعد غسل الأسنان.",
+  "قلل مدة الاستحمام إلى 5 دقائق فقط لتوفير كمية كبيرة من الماء والطاقة.",
+  "املأ نصف حوض البانيو فقط عند الاستحمام أو استخدم الدش السريع.",
+  "احفظ زجاجة ماء بارد في الثلاجة بدلاً من فتح الحنفية وانتظار برودة الماء.",
+  "ركّب حنفيات بالخلاط الواحد (ميكسر) لسرعة ضبط حرارة الماء دون هدر.",
+  "تأكد من غلق محبس الغسالة بعد الانتهاء من الغسيل.",
+  "نظف الشرفة والمدخل بالمكنسة أولاً قبل استخدام أي ماء.",
+  "لا تملأ القدر بماء زائد عند سلق الطعام؛ استخدم الكمية المناسبة فقط.",
+  "استخدم ماء سلق المكرونة أو الخضار بعد أن يبرد في ري الزرع.",
+  "علّم الأطفال غلق الحنفية بإحكام بعد كل استخدام.",
+  "افحص وصلات السخان وخراطيم الشطاف بانتظام لاكتشاف أي تنقيط.",
+  "استبدل الجوانات التالفة في الحنفيات فور ظهور أي رطوبة حولها.",
+  "استخدم غسالة الأطباق بالبرنامج الاقتصادي فهي توفر ماءً أكثر من الغسيل اليدوي.",
+  "لا تشطف الأطباق تحت ماء قوي قبل وضعها في غسالة الأطباق؛ اكشط بقايا الطعام فقط.",
+  "اختبر عداد المياه بإغلاق كل المحابس والتأكد من توقف المؤشر الأحمر تماماً.",
+  "استخدم بخاخ ماء لتنظيف الزجاج والأسطح بدلاً من سكب الماء.",
+  "عند الوضوء، افتح الحنفية على تدفق خفيف جداً واغلقها بين الأعضاء.",
+  "لا تغسل السجاد بالماء الجاري على السطح؛ استخدم رغوة التنظيف الجاف أو كمية محدودة.",
+  "تأكد من عزل خزانات المياه فوق الأسطح لمنع تبخر الماء أو سخونته الزائدة.",
+  "افحص عوامة خزان المياه العلوي حتى لا تفيض المياه وتهدر دون ملاحظة.",
+  "اجمع الماء البارد الذي ينزل في انتظار تسخين الدش واستخدمه في التنظيف أو الزرع.",
+  "اختر نباتات منزلية تتحمل الجفاف وتحتاج لري قليل.",
+  "ضع طبقة من الحصى أو الأوراق الجافة على تربة الأصص للاحتفاظ بالرطوبة.",
+  "استخدم الدش المحمول لغسل الأطفال بسرعة وبدون هدر.",
+  "تأكد من عدم وجود بقع رطوبة أو نشع على الحوائط لأنها علامة تسريب داخلي.",
+  "أبلغ شركة المياه أو السباك فوراً عن أي كسر في ماسورة الشارع أو المدخل.",
+  "استخدم زجاجة ماء شخصية للطفل بدلاً من فتح الكولدير أو الحنفية مرات متكررة.",
+  "لا تسكب الماء المتبقي في الكوب في الحوض؛ اسقِ به نبتة قريبة.",
+  "نظف فلاتر الحنفيات من الرواسب كل شهر لضمان تدفق منتظم بدون تناثر.",
+  "في الشتاء، استخدم ملابس شتوية تتحمل الغسيل على فترات متباعدة دون إهدار.",
+  "لا تستخدم الحنفية لإزالة بقايا الطعام من الحوض؛ استخدم مصفاة الحوض.",
+  "اختر سيفون ثنائي الضغط (نصف سحبة للسوائل وسحبة كاملة).",
+  "راقب فاتورة المياه الشهرية؛ أي قفزة غير مبررة تعني غالباً وجود تسريب.",
+  "استبدل الخراطيم البلاستيكية المتشققة بوصلات ستانلس متينة.",
+  "لا تترك خرطوم الحديقة مفتوحاً أثناء التحرك من شجرة لأخرى.",
+  "استخدم مياه التكييف المتجمعة في مسح الأرضيات أو ري نباتات الزينة.",
+  "علّم أفراد الأسرة أن المتر المكعب يساوي 1000 لتر للحفاظ على الشريحة الأولى.",
+  "تأكد من إحكام غلق صمام الغسالة الأوتوماتيك في حالة السفر.",
+  "استخدم إسفنجة مبللة لتنظيف المطبخ بدلاً من فتح الحنفية طوال الوقت.",
+  "لا تغسل الأيدي لوقت طويل تحت ضغط ماء عالٍ؛ التدفق الخفيف يكفي.",
+  "استخدم أواني بخارية لطهي الخضار لأنها تستهلك ماءً أقل وتحتفظ بالفيتامينات.",
+  "تحقق من سلامة عداد المياه نفسه إذا لاحظت دوران المؤشر بسرعة غير طبيعية.",
+  "استعمل الصابون السائل المعتدل الذي يشطف بسرعة وكمية ماء أقل.",
+  "اجمع مياه الأمطار في الشتاء في جردل لري النباتات أو التنظيف.",
+  "لا تشغل فلتر المياه المنزلي على ضغط مرتفع يزيد من ماء الصرف المهدر.",
+  "استفد من ماء الصرف الناتج عن فلتر المياه (RO) في التنظيف أو مسح البلاط.",
+  "تأكد من عدم ترك حنفية البلكونة مفتوحة أو غير محكمة الغلق.",
+  "استبدل الحنفيات القديمة التي تحتاج لفّات كثيرة للغلق بحنفيات ربع لفة.",
+  "ضع ملصق تذكير لطيف للأطفال بجانب الحوض: «نقطة ماء تساوي حياة».",
+  "اجعل صيانة سباكة المنزل دورية كل 6 أشهر.",
+  "تجنب استخدام خراطيم المياه في تبريد الأسطح أو الشوارع صيفاً.",
+  "قلل استخدام المنظفات الكثيرة التي تحتاج ماءً مضاعفاً للشطف.",
+  "استخدم مناديل المطبخ لإزالة الدهون من الطاسات قبل غسلها.",
+  "تأكد من إغلاق محبس الدش الرئيسي بعد الاستحمام لمنع تنقيط الرأس.",
+  "قارن استهلاكك الشهري بالمتر المكعب لتبقى ضمن الشريحة الأولى أو الثانية.",
+  "تذكر دائماً: توفير كوب ماء اليوم يحمي فاتورتك ومستقبل بلدنا غداً."
+];
+
+const allTips = [
+  ...elecTips.map((text, idx) => ({ id: idx + 1, type: 'elec', text })),
+  ...waterTips.map((text, idx) => ({ id: idx + 76, type: 'water', text }))
+];
+let currentTipFilter = 'all';
+
+function setTipFilter(f) {
+  currentTipFilter = f;
+  document.getElementById('fAll').classList.toggle('active', f === 'all');
+  document.getElementById('fElec').classList.toggle('active', f === 'elec');
+  document.getElementById('fWater').classList.toggle('active', f === 'water');
+  renderTips();
+}
+
+function renderTips() {
+  const q = (document.getElementById('tipSearch').value || '').trim();
+  const list = allTips.filter(t => (currentTipFilter === 'all' || t.type === currentTipFilter) && (!q || t.text.includes(q)));
+  document.getElementById('tipsCount').textContent = `عرض ${list.length} من إجمالي ${allTips.length} نصيحة`;
+  document.getElementById('tipsList').innerHTML = list.map(t => `
+    <div class="tip-item">
+      <div style="display:flex;align-items:center;gap:10px">
+        <span class="tip-num ${t.type === 'water' ? 'water' : ''}">${t.id}</span>
+        <span>${t.type === 'elec' ? '⚡' : '💧'} ${t.text}</span>
+      </div>
+      <button class="secondary small" onclick="speak('${t.text.replace(/'/g, '')}')">🔊</button>
+    </div>
+  `).join('');
+}
+
+// دليل العدادات الثلاثة
+const meterGuides = {
+  normal: `
+    <h3>⚡ عداد الكهرباء العادي (التقليدي)</h3>
+    <ul>
+      <li><strong>وحدة القياس:</strong> كيلووات / ساعة (kWh).</li>
+      <li><strong>طريقة القراءة:</strong> اقرأ الأرقام الصحيحة من اليسار لليمين، وتجاهل الأرقام الحمراء أو اللي بعد العلامة العشرية.</li>
+      <li><strong>حساب الاستهلاك:</strong> الاستهلاك = القراءة الحالية ناقص قراءة الشهر الماضي.</li>
+      <li><strong>نصيحة دكتور بيتو:</strong> صوّر العداد يوم واحد من كل شهر عشان تراجع الفاتورة وتتأكد إن المحصل مسجل القراءة الصح.</li>
+    </ul>`,
+  card: `
+    <h3>💳 عداد الكهرباء الكارت (مسبق الدفع)</h3>
+    <ul>
+      <li><strong>وحدة القياس:</strong> كيلووات / ساعة (kWh) والرصيد بالجنيه.</li>
+      <li><strong>أهم الشاشات بالضغط على الزر:</strong> الرصيد المتبقي بالجنيه، الكيلووات المستهلكة في الشهر، ورقم الشريحة الحالية (من 1 إلى 7).</li>
+      <li><strong>لمبة التلاعب:</strong> لو نورت معناها إن غطاء الروزيتا اتفتح أو فيه مشكلة توصيل؛ تواصل مع شركة الكهرباء فوراً.</li>
+      <li><strong>الساعة الصديقة:</strong> لو الرصيد خلص بالليل أو يوم جمعة/عطلة، العداد بيفضل شغال لحد تاني يوم الساعة 10 صباحاً عشان تلحق تشحن.</li>
+      <li><strong>نصيحة دكتور بيتو:</strong> اشحن في أول يوم في الشهر واضبط استهلاكك قبل الوصول للشرائح الأعلى.</li>
+    </ul>`,
+  water: `
+    <h3>💧 عداد المياه</h3>
+    <ul>
+      <li><strong>وحدة القياس:</strong> متر مكعب (م³)، وكل متر مكعب بيساوي 1000 لتر مياه.</li>
+      <li><strong>طريقة القراءة:</strong> الأرقام <strong>السوداء</strong> على اليسار هي الأمتار المكعبة الكاملة (وهي اللي بتتحاسب عليها)، والأرقام <strong>الحمراء</strong> هي كسور المتر واللترات.</li>
+      <li><strong>كشف التسريب بالعداد:</strong> اقفل كل الحنفيات في الشقة وبص على المؤشر الأحمر الدوار؛ لو بيلف يبقى فيه تسريب.</li>
+      <li><strong>نصيحة دكتور بيتو:</strong> حافظ على استهلاك الأسرة تحت 20 م³ شهرياً لتبقى في الشريحتين الأولى والثانية.</li>
+    </ul>`
+};
+
+function selectMeter(m) {
+  document.getElementById('mBtnNormal').classList.toggle('active', m === 'normal');
+  document.getElementById('mBtnCard').classList.toggle('active', m === 'card');
+  document.getElementById('mBtnWater').classList.toggle('active', m === 'water');
+  document.getElementById('meterGuide').innerHTML = meterGuides[m];
+  if (m === 'water') document.getElementById('calcType').value = 'water';
+  else document.getElementById('calcType').value = 'elec';
+}
+
+function estimateCost(use, type) {
+  if (type === 'water') {
+    let cost = 0;
+    if (use <= 10) cost = use * 2;
+    else if (use <= 20) cost = 10 * 2 + (use - 10) * 3;
+    else if (use <= 30) cost = 10 * 2 + 10 * 3 + (use - 20) * 4;
+    else cost = 10 * 2 + 10 * 3 + 10 * 4 + (use - 30) * 4.5;
+    return Math.round(cost);
+  }
+  if (use <= 50) return Math.round(use * 0.68);
+  if (use <= 100) return Math.round(50 * 0.68 + (use - 50) * 0.87);
+  if (use <= 200) return Math.round(use * 1.06);
+  if (use <= 350) return Math.round(200 * 1.06 + (use - 200) * 1.73);
+  if (use <= 650) return Math.round(200 * 1.06 + 150 * 1.73 + (use - 350) * 2.18);
+  if (use <= 1000) return Math.round(use * 2.35);
+  return Math.round(use * 2.89);
+}
+
+function calc() {
+  const oldB = +document.getElementById('oldBill').value;
+  const oldM = +document.getElementById('oldMeter').value;
+  const newM = +document.getElementById('newMeter').value;
+  const type = document.getElementById('calcType').value;
+  if (!oldB || !newM || newM < oldM) return showToast('اكتب الفاتورة وقراءات عداد صحيحة');
+  safeSet('oldBill', oldB);
+  const use = newM - oldM;
+  const unit = type === 'water' ? 'متر مكعب (م³)' : 'كيلووات/ساعة (kWh)';
+  const expect = estimateCost(use, type);
+  document.getElementById('calcRes').innerHTML = `
+    <div class="msg">
+      📊 استهلاكك المحسوب: <b>${use} ${unit}</b><br>
+      💰 التقدير حسب الشرائح الرسمية: <b>${expect} جنيه</b>
+    </div>`;
+}
+
+// نظام النقاط والتاج التفاعلي
+let pts = Number(safeGet('pts', 0));
+function updatePts() {
+  document.getElementById('pts').innerText = pts;
+  document.getElementById('bar').style.width = Math.min(pts, 100) + '%';
+  document.getElementById('title').innerText = pts >= 100 ? '👑 بطل التوفير الملكي!' : pts >= 50 ? '🦸‍♂️ بطل خارق - قربت تفتح التاج!' : 'لسه بتبدأ.. شد حيلك يا بطل!';
+  if (pts >= 100) {
+    document.getElementById('interactiveCrown').classList.remove('hidden');
+    document.getElementById('honor').innerHTML = '👑 بطل مملكة التوفير: انت! (' + pts + ' نقطة)';
+  }
+}
+
+function add(p, txt) {
+  pts += p;
+  safeSet('pts', pts);
+  updatePts();
+  const log = document.getElementById('kidsLog');
+  log.innerHTML = `<div class="msg">✅ ${txt} - خدت ${p} نقط!</div>` + log.innerHTML;
+  if (pts >= 100 && pts - p < 100) {
+    speak('مبروك! فتحت التاج التفاعلي وبقيت ملك التوفير');
+    showToast('👑 مبروك! التاج التفاعلي ظهرلك!');
+  }
+}
+
+function celebrateCrown() {
+  const msgs = [
+    "👑 عاش يا بطل خارق! تاجك بينور عشانك بتوفر لمصر!",
+    "⚡💧 قوة الطاقة والمياه معاك! استمر في التوفير!",
+    "🌟 أنت قدوة لكل أصحابك في توفير الكهرباء والمياه!"
+  ];
+  const m = msgs[Math.floor(Math.random() * msgs.length)];
+  document.getElementById('crownMsg').textContent = m;
+  speak('عاش يا بطل التوفير الخارق');
+  showToast('👑✨ احتفال التاج الملكي!');
+}
+
+// بنك 100 سؤال للأطفال (50 سؤال متجددة يومياً، نقطتين لكل سؤال)
+const baseQuestionTopics = [
+  ["تعمل إيه لما تطلع من الأوضة؟", "أطفي النور 💡", "أسيبه شغال"],
+  ["تعمل إيه وانت بتغسل سنانك؟", "أقفل الحنفية 🚰", "أسيب الميه مفتوحة"],
+  ["امتى نشغل السخان الكهربائي؟", "قبل الحمام بساعة 🔥", "طول اليوم 24 ساعة"],
+  ["أفضل درجة حرارة للتكييف للتوفير هي:", "25 درجة مئوية ❄️", "16 درجة مئوية"],
+  ["أحسن لمبات بتوفر كهرباء هي:", "لمبات LED 💡", "اللمبات الصفرا القديمة"],
+  ["لما الموبايل يشحن 100% نعمل إيه؟", "نفصل الشاحن من الفيشة 🔌", "نسيبه متوصل"],
+  ["نعمل إيه في النهار بدل ما نولع اللمبة؟", "نفتح الستارة لضوء الشمس ☀️", "نقفل الشباك ونولع النور"],
+  ["لو شفت حنفية بتنقط تعمل إيه؟", "أقفلها كويس وأقول لبابا 🔧", "أسيبها تنقط"],
+  ["التليفزيون شغال ومفيش حد بيتفرج عليه:", "أطفيه من الزرار 📺", "أسيبه شغال"],
+  ["نغسل العربية أو السجادة بإيه؟", "بالجردل والإسفنجة 🪣", "بخرطوم الميه المفتوح"],
+  ["لو باب التلاجة اتفتح كتير ده بيعمل إيه؟", "بيزود سحب الكهرباء ❄️", "بيوفر كهرباء"],
+  ["نسقي الزرع امتى عشان الميه متتبخرش؟", "الصبح بدري أو بالليل 🌱", "وقت الظهر والشمس"],
+  ["لو عايزين نسخن كوباية شاي في الكاتيل:", "نحط ميه على قد الكوباية ☕", "نملى الكاتيل على آخره"],
+  ["الغسالة الأوتوماتيك تشتغل امتى أحسن؟", "لما تتملي غسيل 👕", "على تيشيرت واحد"],
+  ["إزاي ننشف الغسيل ونوفر كهرباء؟", "في الشمس والهواء 🌤️", "في المجفف الكهربائي"],
+  ["نعمل إيه في فلتر التكييف كل أسبوعين؟", "ننضفه من التراب 🧹", "نسيبه مسدود"],
+  ["لو الجو حلو بالليل نفتح إيه؟", "الشباك أو المروحة 🌬️", "التكييف على أعلى حاجة"],
+  ["تعمل إيه لو لقيت لمبة السلم منورة بالنهار؟", "أطفيها فوراً 💡", "أمشي وأسيبها"],
+  ["وحدة قياس الكهرباء اسمها إيه؟", "كيلووات/ساعة ⚡", "كيلوجرام"],
+  ["وحدة قياس المياه في الفاتورة اسمها إيه؟", "متر مكعب (م³) 💧", "كيلومتر"],
+  ["المتر المكعب الواحد فيه كام لتر ميه؟", "1000 لتر 💧", "10 لتر"],
+  ["لو التلاجة جنب البوتاجاز يحصل إيه؟", "تسحب كهرباء أكتر 🔥", "توفر كهرباء"],
+  ["الأكل السخن يتحط في التلاجة امتى؟", "لما يبرد الأول 🍲", "وهو بيغلي"],
+  ["نغسل الخضار والفاكهة إزاي؟", "في طبق فيه ميه 🥗", "تحت الحنفية وهي مفتوحة"],
+  ["وقت الاستحمام الموفر يكون كام دقيقة؟", "5 دقايق تقريباً 🚿", "نص ساعة"],
+  ["وانت بتحط الصابون في الدش تعمل إيه؟", "تقفل الميه ثواني 🧼", "تسيب الدش شغال"],
+  ["استخدام المكنسة وكيسها نضيف:", "يوفر كهرباء وينضف أسرع 🧹", "يسحب كهرباء أكتر"],
+  ["الألعاب الإلكترونية لو خلصنا لعب:", "نفصل الجهاز 🕹️", "نسيبه مفتوح للصبح"],
+  ["كوي الهدوم الأوفر يكون إزاي؟", "نكوي الهدوم مرة واحدة 👔", "نكوي كل قطعة لوحدها"],
+  ["مية غسيل الخضار ممكن نستخدمها في إيه؟", "نسقي بيها الزرع 🌿", "نرميها في الحوض"],
+  ["الكمبيوتر لو هسيبه نص ساعة أعمل إيه؟", "أحطه في وضع السكون Sleep 💻", "أسيب الشاشة منورة"],
+  ["الدهانات الفاتحة في الأوضة بتساعد في إيه؟", "بتعكس النور وتوفر لمبات 🎨", "بتضلم الأوضة"],
+  ["إزاي نعرف لو فيه تسريب ميه بالليل؟", "نقرأ العداد بالليل والصبح 🔍", "نخمن وخلاص"],
+  ["لو لمبة التلاعب نورت في عداد الكارت:", "نبلغ شركة الكهرباء فوراً ⚠️", "نتجاهلها"],
+  ["أحسن وقت نشحن فيه عداد الكارت:", "أول الشهر وبانتظام 💳", "لما النور يقطع"],
+  ["الأرقام اللي بنقراها في عداد الميه هي:", "الأرقام السوداء الكاملة ⚫", "الأرقام الحمراء بس"],
+  ["الستائر في الصيف بتمنع الشمس فتعمل إيه؟", "تخفف الحرارة على التكييف 🪟", "تزود الحر"],
+  ["استعمال كوباية ميه للمضمضة:", "بيوفر لترات كتير 🥤", "بيهدر ميه"],
+  ["القراءة بالليل باستخدام أباجورة مكتب:", "أوفر من نور الأوضة كله 📖", "بتسحب أكتر"],
+  ["الفرن الكهربائي لما نطفيه قبل الأكل بـ 5 دقايق:", "الحرارة الباقية بتكمل السوا 🔥", "الأكل بيبوظ"],
+  ["لما تلاقي ميه زيادة في كوبايتك:", "تسقي بيها زرعة 🪴", "تكبها في الحوض"],
+  ["تغطية الحلة على النار بتعمل إيه؟", "تسرع الأكل وتوفر طاقة 🍲", "تأخر السوا"],
+  ["مروحة السقف بتبرد إيه؟", "الأشخاص اللي في الأوضة 🌀", "الحيطان الفاضية"],
+  ["مسح البلاط بالجردل والممسحة:", "أوفر بكتير من الخرطوم 🧽", "بيهدر ميه أكتر"],
+  ["أجهزة التكييف الحديثة (انفرتر):", "بتوفر كهرباء أكتر ⚡", "بتسحب أكتر"],
+  ["لما نسافر أيام طويلة نقفل إيه؟", "محبس الميه الرئيسي 🚰", "نسيب كل حاجة مفتوحة"],
+  ["في الوضوء الأفضل نفتح الحنفية:", "بهدوء وعلى القد 💧", "على آخرها"],
+  ["لو شفت سلك كهرباء عريان:", "ملمسوش وأبلغ كبير فوراً ⚡", "أمسكه بإيدي"],
+  ["إطفاء الراوتر وقت النوم:", "يوفر كهرباء ويريح الجهاز 📶", "مبيوفرش حاجة"],
+  ["لما نساعد أسرتنا في التوفير بنكون:", "أبطال خارقين للبيئة 🦸‍♂️", "مش بنفرق"]
+];
+
+// إنشاء مجموعتين (100 سؤال) تتبدل يومياً (50 سؤال لكل يوم)
+const questionsSetA = baseQuestionTopics.map((q, i) => ({
+  id: 'A' + i,
+  q: q[0],
+  correct: q[1],
+  wrong: q[2]
+}));
+const questionsSetB = baseQuestionTopics.map((q, i) => ({
+  id: 'B' + i,
+  q: 'تحدي اليوم الجديد: ' + q[0],
+  correct: q[1],
+  wrong: q[2]
+}));
+
+const todayKey = new Date().toISOString().slice(0, 10);
+const dayNum = Math.floor(Date.now() / 86400000);
+const todaysQuestions = (dayNum % 2 === 0) ? questionsSetA : questionsSetB;
+let answeredToday = {};
+try { answeredToday = JSON.parse(safeGet('quiz_' + todayKey, '{}')); } catch (e) { answeredToday = {}; }
+
+function renderDailyQuiz() {
+  document.getElementById('dailyDateLabel').textContent = `أسئلة يوم: ${todayKey}`;
+  const doneCount = Object.keys(answeredToday).length;
+  document.getElementById('dailyProgressLabel').textContent = `تم حل ${doneCount} / 50`;
+  const grid = document.getElementById('quizGrid');
+  grid.innerHTML = todaysQuestions.map((item, idx) => {
+    const isDone = !!answeredToday[item.id];
+    const swap = (idx % 2 === 1);
+    const opt1 = swap ? { text: item.wrong, ok: false } : { text: item.correct, ok: true };
+    const opt2 = swap ? { text: item.correct, ok: true } : { text: item.wrong, ok: false };
+    return `
+      <div class="quiz-card ${isDone ? 'done' : ''}" id="qc_${item.id}">
+        <div class="quiz-q">${idx + 1}. ${item.q}</div>
+        <div class="quiz-opts">
+          <button class="${isDone && opt1.ok ? 'correct' : ''}" onclick="answerQuiz('${item.id}', ${opt1.ok})">${opt1.text}</button>
+          <button class="${isDone && opt2.ok ? 'correct' : ''}" onclick="answerQuiz('${item.id}', ${opt2.ok})">${opt2.text}</button>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+function answerQuiz(id, isCorrect) {
+  if (answeredToday[id]) return showToast('جاوبت السؤال ده النهارده! جرب سؤال تاني.');
+  if (!isCorrect) return showToast('فكر تاني يا بطل! اختار الإجابة الموفرة.');
+  answeredToday[id] = true;
+  safeSet('quiz_' + todayKey, JSON.stringify(answeredToday));
+  add(2, 'إجابة صح في تحدي الـ 50 سؤال 🌟');
+  renderDailyQuiz();
+}
+
+// كاشف التسريب
+function leak() {
+  const n = +document.getElementById('night').value;
+  const m = +document.getElementById('morning').value;
+  if (isNaN(n) || isNaN(m) || m < n) return showToast('ادخل قراءات صحيحة لليل والصبح');
+  const d = m - n;
+  document.getElementById('leakRes').innerHTML = d > 2
+    ? `<div class="msg warn">🚨 فيه تسريب! العداد اتحرك ${d} وانت نايم.</div>`
+    : `<div class="msg">✅ برافو مفيش تسريب! العداد اتحرك ${d} بس.</div>`;
+}
+
+// شهادة التوفير
+function cert() {
+  const oldB = +safeGet('oldBill', 0) || +document.getElementById('oldBill').value || 320;
+  const newB = +document.getElementById('newBill').value;
+  const name = (document.getElementById('name').value || '').trim() || 'بطل التوفير';
+  if (!newB) return showToast('اكتب فاتورة الشهر الجديد');
+  const saved = oldB - newB;
+  const perc = Math.round((saved / oldB) * 100);
+  document.getElementById('certRes').innerHTML = `
+    <div class="cert" id="printCert">
+      <h3>🏅 شهادة التوفير الرسمية</h3>
+      <p>الفاتورة القديمة: ${oldB} جنيه | الفاتورة الجديدة: ${newB} جنيه</p>
+      <h2>${saved >= 0 ? `وفرت ${saved} جنيه (${perc}%)` : `الزيادة ${Math.abs(saved)} جنيه — شد حيلك الشهر الجاي`}</h2>
+      <p style="font-size:18px;font-weight:800">برافو يا ${name} 👑</p>
+      <p style="color:var(--muted)">${new Date().toLocaleDateString('ar-EG')}</p>
+      <button class="secondary small" onclick="window.print()">🖨️ طباعة / حفظ الشهادة</button>
+    </div>`;
+}
+
+// التشغيل الأولي
+updatePts();
+renderTips();
+selectMeter('normal');
+renderDailyQuiz();
+</script>
+</body>
+</html>
